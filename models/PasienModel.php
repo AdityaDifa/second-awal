@@ -13,12 +13,13 @@ class PasienModel extends KoneksiDb
         return $result;
     }
 
-    function addPatient($name, $birthDate)
+    function addPatient($name, $address,$birthDate)
     {
         $name = mysqli_real_escape_string($this->koneksi, $name);
+        $address = mysqli_real_escape_string($this->koneksi, $address);
         $birthDate = $birthDate;
 
-        $sql = "INSERT INTO pasien(nama, tanggal_lahir) VALUES ('$name','$birthDate')";
+        $sql = "INSERT INTO pasien(nama, alamat, tanggal_lahir) VALUES ('$name','$address','$birthDate')";
         $query = mysqli_query($this->koneksi, $sql);
 
         return $query;
@@ -32,11 +33,12 @@ class PasienModel extends KoneksiDb
         return $query;
     }
 
-    function editPatient($name, $birthDate, $idPatient)
+    function editPatient($name, $birthDate, $address, $idPatient)
     {
         $name = mysqli_real_escape_string($this->koneksi, $name);
+        $address = mysqli_real_escape_string($this->koneksi, $address);
 
-        $sql = "UPDATE pasien SET nama='$name',tanggal_lahir='$birthDate' WHERE id_pasien='$idPatient'";
+        $sql = "UPDATE pasien SET nama='$name',tanggal_lahir='$birthDate', alamat='$address' WHERE id_pasien='$idPatient'";
         $query = mysqli_query($this->koneksi, $sql);
 
         return $query;

@@ -12,6 +12,7 @@ if ($_SESSION['role'] != "admin") {
 }
 
 $name = trim($_POST['name']);
+$address = trim($_POST['address']);
 $birthDate = $_POST['birthDate'];
 $idPatient = $_POST['idPatient'];
 
@@ -24,7 +25,7 @@ $idPatient = $_POST['idPatient'];
 // $row->execute($data);
 
 $db = new PasienModel;
-$row = $db->editPatient($name, $birthDate, $idPatient);
+$row = $db->editPatient($name, $birthDate, $address, $idPatient);
 
 if ($row) {
     $sendback = [

@@ -47,6 +47,11 @@ if (isset($_GET['idpatient'])) {
             </div>
 
             <div class="mb-3 input-container">
+                <label for="name-address">Address</label>
+                <input id="address-input" type="text" name="name-address" required placeholder="input address" value="<?php echo $result['alamat'] ?>">
+            </div>
+
+            <div class="mb-3 input-container">
                 <label for="name-patient">Date of Birth</label>
                 <input id="birth-date-patient" type="date" name="name-patient" style="width: 200px;" required value="<?php echo $result['tanggal_lahir'] ?>">
             </div>
@@ -70,6 +75,7 @@ if (isset($_GET['idpatient'])) {
             console.log('submit button clicked');
 
             const name = $('#name-input').val().trim();
+            const address = $('#address-input').val().trim();
             const birthDate = $('#birth-date-patient').val();
             const idPatient = $('#id-patient').val()
 
@@ -79,7 +85,8 @@ if (isset($_GET['idpatient'])) {
                 data: {
                     name: name,
                     birthDate: birthDate,
-                    idPatient: idPatient
+                    idPatient: idPatient,
+                    address:address
                 },
                 success: function(result) {
                     window.location.href = domain_link + 'views/dashboard.php?message=success&edit';

@@ -127,6 +127,7 @@ include('../controllers/AuthController.php');
                     <th>No</th>
                     <th>id</th>
                     <th>nama</th>
+                    <th>alamat</th>
                     <th>tanggal lahir</th>
                     <th>action</th>
                 </tr>
@@ -145,6 +146,7 @@ include('../controllers/AuthController.php');
                     <td>${i+1}</td>
                     <td>${dataPatient[i].id_pasien}</td>
                     <td>${dataPatient[i].nama}</td>
+                    <td>${dataPatient[i].alamat}</td>
                     <td>${dataPatient[i].tanggal_lahir}</td>
                     <td><button data-id='${dataPatient[i].id_pasien}' type='button' class='btn btn-warning edit-button'>Edit</button> <button data-id='${dataPatient[i].id_pasien}' type='button' class='btn btn-danger delete-button' data-bs-toggle='modal' data-bs-target='#modal-warning-delete'>Delete</button></td>
                 </tr>
@@ -157,6 +159,7 @@ include('../controllers/AuthController.php');
                     <th>No</th>
                     <th>id</th>
                     <th>nama</th>
+                    <th>Alamat</th>
                     <th>tanggal lahir</th>
                 </tr>
         `;
@@ -166,6 +169,7 @@ include('../controllers/AuthController.php');
                     <td>${i+1}</td>
                     <td>${dataPatient[i].id_pasien}</td>
                     <td>${dataPatient[i].nama}</td>
+                    <td>${dataPatient[i].alamat}</td>
                     <td>${dataPatient[i].tanggal_lahir}</td>
                 </tr>
             `;

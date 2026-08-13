@@ -96,11 +96,12 @@ if ($_SESSION['role'] != "admin") {
             <table id='user-table' class='table table-hover'>
                 <tr>
                     <th>No</th>
-                    <th>id</th>
-                    <th>nama</th>
-                    <th>email</th>
-                    <th>password</th>
-                    <th>role</th>
+                    <th>Id</th>
+                    <th>Nama</th>
+                    <th>Email</th>
+                    <th>Password</th>
+                    <th>Role</th>
+                    <th>Action</th>
                 </tr>
         `;
 

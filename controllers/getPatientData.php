@@ -17,6 +17,6 @@ $result = $db->getPatientData();
 $sendback = [
     'status' => true,
     'data' => $result,
-    'role' => $_SESSION['role']
+    'role'=>$_SESSION['role']
 ];
 echo json_encode($sendback);

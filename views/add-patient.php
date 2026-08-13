@@ -34,6 +34,11 @@ if ($_SESSION['role'] != "admin") {
             </div>
 
             <div class="mb-3 input-container">
+                <label for="name-address">Address</label>
+                <input id="address-input" type="text" name="name-address" required placeholder="input address">
+            </div>
+
+            <div class="mb-3 input-container">
                 <label for="name-patient">Date of Birth</label>
                 <input id="birth-date-patient" type="date" name="name-patient" style="width: 200px;" required>
             </div>
@@ -59,6 +64,7 @@ if ($_SESSION['role'] != "admin") {
             console.log('submit button clicked');
 
             const name = $('#name-input').val().trim();
+            const address = $('#address-input').val().trim();
             const birthDate = $('#birth-date-patient').val();
 
             $.ajax({
@@ -66,6 +72,7 @@ if ($_SESSION['role'] != "admin") {
                 url: '../controllers/addPatientController.php',
                 data: {
                     name: name,
+                    address:address,
                     birthDate: birthDate
                 },
                 success: function(result) {

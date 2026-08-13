@@ -34,7 +34,6 @@ if(!empty($_POST['action'])){
     }else{
         $sendback = [
             'status' => false,
-            'data' => $db->encrypt_decrypt('decrypt', $password)
         ];
         echo json_encode($sendback);
     }
