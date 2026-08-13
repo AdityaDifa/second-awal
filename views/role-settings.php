@@ -27,7 +27,8 @@ if ($_SESSION['role'] != "admin") {
     <main>
         <?php include('../layouts/topNavbar.php') ?>
 
-        <div class="search-container" style="margin-top: 40px;">
+        <button id="add-user-button" class="btn btn-primary" style="margin:20px 0">Add User</button>
+        <div class="search-container">
             <input id="search-user" type="text" style="border-radius:4px;border:1px solid #d3d2d2;padding:4px;width: 100%;" placeholder="Input user name">
         </div>
 
@@ -54,6 +55,10 @@ if ($_SESSION['role'] != "admin") {
                 $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
             });
         });
+
+        $("#add-user-button").on("click", function(){
+            window.location.href = domain_link + `views/add-user.php`;
+        })
     });
 
     $(document).on('change', '#selectRole', function(){

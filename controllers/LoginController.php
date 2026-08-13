@@ -18,7 +18,7 @@ if(!empty($_POST['action'])){
     // $row->execute($data);
     // $result = $row->fetch();
 
-    $db = new UserModel;
+    $db = new UsersModel;
     $result = $db->cekLogin($email, $password);
 
     if($result){
@@ -33,7 +33,8 @@ if(!empty($_POST['action'])){
         echo json_encode($sendback);
     }else{
         $sendback = [
-            'status' => false
+            'status' => false,
+            'data' => $db->encrypt_decrypt('decrypt', $password)
         ];
         echo json_encode($sendback);
     }
