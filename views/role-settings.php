@@ -113,7 +113,7 @@ if ($_SESSION['role'] != "admin") {
                     <td>${dataUser[i].name}</td>
                     <td>${dataUser[i].email}</td>
                     <td>${dataUser[i].password}</td>
-                    <td>${generatorSelectRole(dataUser[i].id_role, dataUser[i].id_role)}</td>
+                    <td>${generatorSelectRole(dataUser[i].id_role, dataUser[i].id_user)}</td>
                     
                 </tr>
             `;

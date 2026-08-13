@@ -1,5 +1,7 @@
 <?php
-require_once('../koneksi.php');
+// require_once('../koneksi.php');
+require_once('../models/PasienModel.php');
+
 header("Content-Type: application/json");
 
 SESSION_START();
@@ -12,12 +14,15 @@ if ($_SESSION['role'] != "admin") {
 $name = trim($_POST['name']);
 $birthDate = $_POST['birthDate'];
 
-$data[] = $name;
-$data[] = $birthDate;
+// $data[] = $name;
+// $data[] = $birthDate;
 
-$sql = 'INSERT INTO pasien(nama, tanggal_lahir) VALUES (?,?)';
-$row =  $koneksi->prepare($sql);
-$row->execute($data);
+// $sql = 'INSERT INTO pasien(nama, tanggal_lahir) VALUES (?,?)';
+// $row =  $koneksi->prepare($sql);
+// $row->execute($data);
+
+$db = new PasienModel;
+$row = $db->addPatient($name, $birthDate);
 
 if ($row) {
     $sendback = [

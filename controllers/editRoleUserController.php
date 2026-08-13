@@ -1,5 +1,7 @@
 <?php
-require_once('../koneksi.php');
+// require_once('../koneksi.php');
+require_once('../models/UsersModel.php');
+
 header("Content-Type: application/json");
 
 SESSION_START();
@@ -12,12 +14,15 @@ if ($_SESSION['role'] != "admin") {
 $idRole = $_POST['idRole'];
 $idUser= $_POST['idUser'];
 
-$data[] = $idRole;
-$data[] = $idUser;
+// $data[] = $idRole;
+// $data[] = $idUser;
 
-$sql = 'UPDATE users     SET id_role=? WHERE id_user=?';
-$row =  $koneksi->prepare($sql);
-$row->execute($data);
+// $sql = 'UPDATE users SET id_role=? WHERE id_user=?';
+// $row =  $koneksi->prepare($sql);
+// $row->execute($data);
+
+$db = new UsersModel;
+$row = $db->editRoleUser($idRole, $idUser);
 
 if ($row) {
     $sendback = [

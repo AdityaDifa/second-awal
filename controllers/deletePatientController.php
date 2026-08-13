@@ -12,16 +12,21 @@ if ($_SESSION['role'] != "admin") {
     exit;
 }
 
-require_once('../koneksi.php');
+// require_once('../koneksi.php');
+require_once('../models/PasienModel.php');
+
 
 
 if (isset($_POST['id'])) {
     $id_patient = $_POST['id'];
 
-    $data[] = $id_patient;
-    $sql = "DELETE FROM pasien WHERE id_pasien=?";
-    $row =  $koneksi->prepare($sql);
-    $row->execute($data);
+    // $data[] = $id_patient;
+    // $sql = "DELETE FROM pasien WHERE id_pasien=?";
+    // $row =  $koneksi->prepare($sql);
+    // $row->execute($data);
+
+    $db = new PasienModel;
+    $row = $db->deletePatient($id_patient);
 
     $sendback = [
         'status' => true,

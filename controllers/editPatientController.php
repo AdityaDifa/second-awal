@@ -1,5 +1,7 @@
 <?php
-require_once('../koneksi.php');
+// require_once('../koneksi.php');
+require_once('../models/PasienModel.php');
+
 header("Content-Type: application/json");
 
 SESSION_START();
@@ -13,13 +15,16 @@ $name = trim($_POST['name']);
 $birthDate = $_POST['birthDate'];
 $idPatient = $_POST['idPatient'];
 
-$data[] = $name;
-$data[] = $birthDate;
-$data[] = $idPatient;
+// $data[] = $name;
+// $data[] = $birthDate;
+// $data[] = $idPatient;
 
-$sql = 'UPDATE pasien SET nama=?,tanggal_lahir=? WHERE id_pasien=?';
-$row =  $koneksi->prepare($sql);
-$row->execute($data);
+// $sql = 'UPDATE pasien SET nama=?,tanggal_lahir=? WHERE id_pasien=?';
+// $row =  $koneksi->prepare($sql);
+// $row->execute($data);
+
+$db = new PasienModel;
+$row = $db->editPatient($name, $birthDate, $idPatient);
 
 if ($row) {
     $sendback = [
