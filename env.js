@@ -1,0 +1,1 @@
+const domain_link = "http://second-awal.test/";

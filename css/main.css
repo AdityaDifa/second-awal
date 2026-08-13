@@ -1,0 +1,27 @@
+body{
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+p,h1,h2,h3,h4{
+    margin: 0 !important;
+}
+
+main{
+    padding: 16px;
+    width: 100%;
+}
+
+.side-nav-action{
+    text-decoration: none;
+    color: black;
+    font-weight: 400;
+    width: 100%;
+    border-radius: 8px;
+    padding: 8px;
+}
+.side-nav-action:hover, .side-nav-action.active{
+    background-color: #fafafa;
+    font-weight: 600;
+}
