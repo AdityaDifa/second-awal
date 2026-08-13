@@ -14,10 +14,19 @@
 
         if($_SESSION['role'] == 'admin'){
             $activeLink = '';
+            if($currentLink == 'doctor management'){
+                $activeLink = 'active';
+            }
+            echo "<a class='side-nav-action ". $activeLink  ."' href='doctor-management.php'>Doctor Management</a>";
+        }
+        
+        if($_SESSION['role'] == 'admin'){
+            $activeLink = '';
             if($currentLink == 'role settings'){
                 $activeLink = 'active';
             }
             echo "<a class='side-nav-action ". $activeLink  ."' href='role-settings.php'>Role Settings</a>";
         }
+
     ?>
 </nav>

@@ -1,0 +1,153 @@
+<?php
+include('../controllers/AuthController.php');
+
+if ($_SESSION['role'] != "admin") {
+    header('location:http://second-awal.test/views/dashboard.php');
+    exit;
+}
+
+?>
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Doctor Management</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <link rel="stylesheet" href="../css/main.css">
+    <link rel="stylesheet" href="../css/add-patient.css">
+</head>
+
+<body>
+    <?php include('../layouts/sideNavbar.php') ?>
+
+    <main>
+        <?php include('../layouts/topNavbar.php') ?>
+
+        <button id="add-user-button" class="btn btn-primary" style="margin:20px 0">Add Doctor</button>
+        <div class="search-container">
+            <input id="search-user" type="text" style="border-radius:4px;border:1px solid #d3d2d2;padding:4px;width: 100%;" placeholder="Input user name">
+        </div>
+
+        <div class="table-container" style="margin-top:20px">
+
+        </div>
+    </main>
+
+    <script type="text/javascript" src="../env.js"></script>
+    <script src="../js/logout.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+</body>
+
+</html>
+
+<script>
+    $(document).ready(function() {
+        renderTable();
+
+        $("#search-user").on("keyup", function() {
+            var value = $(this).val().toLowerCase();
+            $("#user-table tr.list-table").filter(function() {
+                $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+            });
+        });
+
+        $("#add-user-button").on("click", function() {
+            window.location.href = domain_link + `views/add-doctor.php`;
+        });
+
+        $(document).on('click', '.edit-button', function() {
+            idDoctor = $(this).parent().parent().attr('data-id');
+            window.location.href = domain_link + `views/edit-doctor.php?iddoctor=${idDoctor}`;
+        });
+
+        $(document).on('click', '.delete-button', function(e) {
+            e.preventDefault()
+            idDoctor = $(this).parent().parent().attr('data-id');
+            Swal.fire({
+                title: 'Are you sure delete this doctor?',
+                text: "You can revert this!",
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonText: 'Yes, proceed'
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    deleteDoctor(idDoctor);
+                    Swal.fire('Done!', 'Action completed.', 'success');
+                }
+            });
+        })
+    });
+
+    function renderTable() {
+        $.ajax({
+            type: 'GET',
+            url: '../controllers/getDoctorDataController.php',
+
+            success: function(result) {
+                console.log(result);
+
+                tableGenerator(result.data);
+                // console.log(result.data[0].nama)
+            }
+        })
+    }
+
+    function tableGenerator(dataUser) {
+        let topTableHtml = `
+            <table id='user-table' class='table table-hover'>
+                <tr>
+                    <th>No</th>
+                    <th>Id</th>
+                    <th>Nama Dokter</th>
+                    <th>Role</th>
+                    <th>Action</th>
+                </tr>
+        `;
+
+        const endTableHtml = `
+            </table>
+        `;
+
+        let contentTable = ``;
+
+        for (let i = 0; i < dataUser.length; i++) {
+            contentTable += `
+                <tr class='list-table' data-id='${dataUser[i].id}'>
+                    <td>${i+1}</td>
+                    <td>${dataUser[i].id}</td>
+                    <td>${dataUser[i].nama}</td>
+                    <td>${dataUser[i].nama_role}</td>
+                    <td><button style='margin-right:8px' class='delete-button btn btn-danger'>Delete</button><button class='edit-button btn btn-warning'>Edit</button></td>
+                </tr>
+            `;
+        }
+
+        resultTable = topTableHtml + contentTable + endTableHtml;
+        $('.table-container').empty();
+        $('.table-container').append(resultTable);
+        console.log('table generated');
+    }
+
+    function deleteDoctor(idDoctor){
+        console.log(`delete this ${idDoctor}`);
+
+        $.ajax({
+            type: 'POST',
+            url: '../controllers/deleteDoctorController.php',
+            data:{
+                idDoctor:idDoctor
+            },
+            success: function(result) {
+                console.log(result);
+
+                renderTable();
+                // console.log(result.data[0].nama)
+            }
+        })
+    }
+</script>
