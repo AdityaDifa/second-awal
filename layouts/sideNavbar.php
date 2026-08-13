@@ -28,5 +28,13 @@
             echo "<a class='side-nav-action ". $activeLink  ."' href='role-settings.php'>Role Settings</a>";
         }
 
+        if($_SESSION['role'] == 'admin'){
+            $activeLink = '';
+            if($currentLink == 'log periksa'){
+                $activeLink = 'active';
+            }
+            echo "<a class='side-nav-action ". $activeLink  ."' href='log-periksa.php'>Log Periksa</a>";
+        }
+
     ?>
 </nav>

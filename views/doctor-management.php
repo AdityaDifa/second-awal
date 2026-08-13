@@ -28,6 +28,7 @@ if ($_SESSION['role'] != "admin") {
         <?php include('../layouts/topNavbar.php') ?>
 
         <button id="add-user-button" class="btn btn-primary" style="margin:20px 0">Add Doctor</button>
+        <button id="add-role-button" class="btn btn-primary" style="margin:20px 0" data-bs-toggle="modal" data-bs-target="#modal-add-role">Add Role</button>
         <div class="search-container">
             <input id="search-user" type="text" style="border-radius:4px;border:1px solid #d3d2d2;padding:4px;width: 100%;" placeholder="Input user name">
         </div>
@@ -36,6 +37,29 @@ if ($_SESSION['role'] != "admin") {
 
         </div>
     </main>
+
+    <!-- modal add role -->
+    <div id="modal-add-role" class="modal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tambah Role</h5>
+                </div>
+                <div class="modal-body">
+                    <form style="display: flex;flex-direction: column;gap:8px">
+                        <div style="display: flex;flex-direction: column;gap:4px">
+                            <label for="name-role">Name Role</label>
+                            <input id="role-name-input" type="text" name="name-role">
+                        </div>
+                    </form>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button id="submit-role" type="button" class="btn btn-primary">Add Role</button>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <script type="text/javascript" src="../env.js"></script>
     <script src="../js/logout.js"></script>
@@ -78,6 +102,34 @@ if ($_SESSION['role'] != "admin") {
                 if (result.isConfirmed) {
                     deleteDoctor(idDoctor);
                     Swal.fire('Done!', 'Action completed.', 'success');
+                }
+            });
+        });
+
+        $('#submit-role').on('click', function(e) {
+            e.preventDefault();
+
+            const roleName = $('#role-name-input').val();
+            $.ajax({
+                type: 'POST',
+                url: '../controllers/addRoleDoctorController.php',
+                data: {
+                    roleName: roleName
+                },
+                success: function(result) {
+                    if (result.status == 'success') {
+                        Swal.fire({
+                            title: "Role Successfully Added",
+                            icon: "success"
+                        });
+                        $('#role-name-input').val('');
+                        $('#modal-add-role').modal('hide');
+                    }else{
+                        Swal.fire({
+                            title: "Role Already Exist!",
+                            icon: "error"
+                        });
+                    }
                 }
             });
         })
@@ -133,14 +185,14 @@ if ($_SESSION['role'] != "admin") {
         console.log('table generated');
     }
 
-    function deleteDoctor(idDoctor){
+    function deleteDoctor(idDoctor) {
         console.log(`delete this ${idDoctor}`);
 
         $.ajax({
             type: 'POST',
             url: '../controllers/deleteDoctorController.php',
-            data:{
-                idDoctor:idDoctor
+            data: {
+                idDoctor: idDoctor
             },
             success: function(result) {
                 console.log(result);
