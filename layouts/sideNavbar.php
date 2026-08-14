@@ -3,15 +3,9 @@
 
 <nav style="background-color: #cccccc;width: 180px;display: flex;flex-direction: column;gap:8px;padding:40px 16px">
     <a class="side-nav-action <?php if($currentLink == 'dashboard')echo 'active' ?>" href="dashboard.php">Dashboard</a>
+    <a class="side-nav-action <?php if($currentLink == 'patient management')echo 'active' ?>" href="patient-management.php">Patient Management</a>
+    
     <?php 
-        if($_SESSION['role'] == 'admin'){
-            $activeLink = '';
-            if($currentLink == 'add patient'){
-                $activeLink = 'active';
-            }
-            echo "<a class='side-nav-action ". $activeLink  ."' href='add-patient.php'>Add Patient</a>";
-        }
-
         if($_SESSION['role'] == 'admin'){
             $activeLink = '';
             if($currentLink == 'doctor management'){
