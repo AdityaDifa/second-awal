@@ -73,23 +73,32 @@ if ($_SESSION['role'] != "admin") {
             const email = $('#email-input').val().trim();
             const password = $('#password-input').val().trim();
             const role = $('#role-input').val();
-            
+
 
             $.ajax({
                 type: 'POST',
                 url: '../controllers/addUserController.php',
                 data: {
                     name: name,
-                    email:email,
-                    password:password,
-                    role:role
+                    email: email,
+                    password: password,
+                    role: role
                 },
                 success: function(result) {
-                    Swal.fire({
-                        title: "Data successfully added",
-                        icon: "success"
-                    });
-                    emptyForm();
+                    if (status == 'success') {
+                        Swal.fire({
+                            title: "Data berhasil ditambahkan",
+                            text: result.message,
+                            icon: "success"
+                        });
+                        emptyForm();
+                    } else {
+                        Swal.fire({
+                            title: result.message,
+                            text: result.message,
+                            icon: "error"
+                        });
+                    }
                     console.log(result);
                 }
             })

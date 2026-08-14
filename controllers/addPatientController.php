@@ -14,6 +14,10 @@ if ($_SESSION['role'] != "admin") {
 $name = trim($_POST['name']);
 $address = trim($_POST['address']);
 $birthDate = $_POST['birthDate'];
+$propinsi = $_POST['propinsi'];
+$kabupaten = $_POST['kabupaten'];
+$kecamatan = $_POST['kecamatan'];
+$desa = $_POST['desa'];
 
 // $data[] = $name;
 // $data[] = $birthDate;
@@ -23,7 +27,7 @@ $birthDate = $_POST['birthDate'];
 // $row->execute($data);
 
 $db = new PasienModel;
-$row = $db->addPatient($name, $address, $birthDate);
+$row = $db->addPatient($name, $address, $birthDate, $propinsi, $kabupaten, $kecamatan, $desa);
 
 if ($row) {
     $sendback = [

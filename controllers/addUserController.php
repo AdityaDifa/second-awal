@@ -24,12 +24,16 @@ $id_role = $_POST['role'];
 // $row->execute($data);
 
 $db = new UsersModel;
-$row = $db->addUser($name, $email, $password, $id_role);
-
-if ($row) {
+try {
+    $row = $db->addUser($name, $email, $password, $id_role);
     $sendback = [
         'status' => true,
-        'message' => 'success'
+        'message' => 'User berhasil ditambahkan'
     ];
-    echo json_encode($sendback);
+} catch (Exception $e) {
+    $sendback = [
+        'status' => false,
+        'message' => $e->getMessage() // Akan menampilkan "Email sudah terdaftar!"
+    ];
 }
+echo json_encode($sendback);

@@ -40,10 +40,17 @@ class UsersModel extends KoneksiDb
         $password_encrypt = $this->encrypt_decrypt('encrypt', $password);
 
 
-        $sql = "INSERT INTO users(name, email, password, id_role) VALUES ('$name','$email', '$password_encrypt', '$id_role')";
-        $query = mysqli_query($this->koneksi, $sql);
+        try {
+            $sql = "INSERT INTO users(name, email, password, id_role) VALUES ('$name','$email', '$password_encrypt', '$id_role')";
+            $query = mysqli_query($this->koneksi, $sql);
 
-        return $query;
+            return $query;
+        } catch (Exception $e) {
+            if ($e->getCode() == 1062 || strpos($e->getMessage(), 'Duplicate entry') !== false) {
+                throw new Exception("Email sudah terdaftar!");
+            }
+            throw new Exception("Terjadi kesalahan pada server.");
+        }
     }
 
     function encrypt_decrypt($action, $string)
