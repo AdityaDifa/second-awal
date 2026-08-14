@@ -29,8 +29,10 @@ if ($_SESSION['role'] != "admin") {
 
         <button id="add-user-button" class="btn btn-primary" style="margin:20px 0">Add Doctor</button>
         <button id="add-role-button" class="btn btn-primary" style="margin:20px 0" data-bs-toggle="modal" data-bs-target="#modal-add-role">Add Role</button>
+        <button id="custom-role-button" class="btn btn-primary" style="margin:20px 0" data-bs-toggle="modal" data-bs-target="#modal-custom-role">Custom Role</button>
+
         <div class="search-container">
-            <input id="search-user" type="text" style="border-radius:4px;border:1px solid #d3d2d2;padding:4px;width: 100%;" placeholder="Input user name">
+            <input class="form-control" id="search-user" type="text" style="border-radius:4px;border:1px solid #d3d2d2;padding:4px;width: 100%;" placeholder="Input user name">
         </div>
 
         <div class="table-container" style="margin-top:20px">
@@ -49,13 +51,36 @@ if ($_SESSION['role'] != "admin") {
                     <form style="display: flex;flex-direction: column;gap:8px">
                         <div style="display: flex;flex-direction: column;gap:4px">
                             <label for="name-role">Name Role</label>
-                            <input id="role-name-input" type="text" name="name-role">
+                            <input class="form-control" id="role-name-input" type="text" name="name-role">
                         </div>
                     </form>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                     <button id="submit-role" type="button" class="btn btn-primary">Add Role</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- modal custom role -->
+    <div id="modal-custom-role" class="modal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Custom Role</h5>
+                </div>
+                <div class="modal-body" style="height: 400px;overflow: scroll;width: 100%;position:relative">
+                    <div style="background-color: white;position:sticky;top: 0;">
+                        <input class="form-control mt-3 mb-3" type="text" id="search-custom-role" style="width: 100%;" placeholder="search">
+                    </div>    
+
+                    <div id="table-custom-role-container">
+
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
                 </div>
             </div>
         </div>
@@ -72,6 +97,13 @@ if ($_SESSION['role'] != "admin") {
 <script>
     $(document).ready(function() {
         renderTable();
+
+        $("#search-custom-role").on("keyup", function() {
+            var value = $(this).val().toLowerCase();
+            $("#table-custom-role-container tr.list-table").filter(function() {
+                $(this).toggle($(this).text().toLowerCase().indexOf(value) > -1)
+            });
+        });
 
         $("#search-user").on("keyup", function() {
             var value = $(this).val().toLowerCase();
@@ -124,7 +156,7 @@ if ($_SESSION['role'] != "admin") {
                         });
                         $('#role-name-input').val('');
                         $('#modal-add-role').modal('hide');
-                    }else{
+                    } else {
                         Swal.fire({
                             title: "Role Already Exist!",
                             icon: "error"
@@ -132,6 +164,49 @@ if ($_SESSION['role'] != "admin") {
                     }
                 }
             });
+        })
+
+        $('#custom-role-button').on('click', function(e) {
+            e.preventDefault();
+
+            $.ajax({
+                type: 'GET',
+                url: '../controllers/getAllDoctorRole.php',
+
+                success: function(result) {
+                    console.log(result);
+
+                    let topTableHtml = `
+                        <table id='user-table' class='table table-hover'>
+                            <tr>
+                                <th>No</th>
+                                <th>Id</th>
+                                <th>Role</th>
+                                <th>Action</th>
+                            </tr>
+                        `;
+
+                    const endTableHtml = `
+                        </table>
+                    `;
+
+                    let contentTable = ``;
+
+                    for (let i = 0; i < result.data.length; i++) {
+                        contentTable += `
+                            <tr class='list-table' data-id='${result.data[i].id}'>
+                                <td>${i+1}</td>
+                                <td>${result.data[i].id_role_dokter}</td>
+                                <td>${result.data[i].nama_role}</td>
+                                <td><button style='margin-right:8px' class='btn btn-danger'>Delete</button><button class='btn btn-warning'>Edit</button></td>
+                            </tr>
+                        `;
+                    }
+
+                    const resultTableHtml = topTableHtml + contentTable + endTableHtml;
+                    $('#table-custom-role-container').html(resultTableHtml);
+                }
+            })
         })
     });
 

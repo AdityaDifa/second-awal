@@ -22,7 +22,7 @@ include('../controllers/AuthController.php');
         <?php include('../layouts/topNavbar.php') ?>
 
         <div class="search-container">
-            <input id="search-patient" type="text" style="border-radius:4px;border:1px solid #d3d2d2;padding:4px;width: 100%;" placeholder="Input patient name">
+            <input class="form-control" id="search-patient" type="text" style="border-radius:4px;border:1px solid #d3d2d2;padding:4px;width: 100%;" placeholder="Input patient name">
         </div>
 
         <div class="table-container">

@@ -29,7 +29,7 @@ if ($_SESSION['role'] != "admin") {
 
         <button id="add-user-button" class="btn btn-primary" style="margin:20px 0">Add User</button>
         <div class="search-container">
-            <input id="search-user" type="text" style="border-radius:4px;border:1px solid #d3d2d2;padding:4px;width: 100%;" placeholder="Input user name">
+            <input class="form-control" id="search-user" type="text" style="border-radius:4px;border:1px solid #d3d2d2;padding:4px;width: 100%;" placeholder="Input user name">
         </div>
 
         <div class="table-container" style="margin-top:20px">

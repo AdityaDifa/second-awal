@@ -44,7 +44,7 @@ if (isset($_GET['iddoctor'])) {
             <input id="id-input" type="text" style="display: none;" value="<?php echo $result['id'] ?>">
             <div class="mb-3 input-container">
                 <label for="name-user">Doctor Name</label>
-                <input id="name-input" type="text" name="name-user" required placeholder="input user name" value="<?php echo $result['nama'] ?>">
+                <input class="form-control" id="name-input" type="text" name="name-user" required placeholder="input user name" value="<?php echo $result['nama'] ?>">
             </div>
 
 

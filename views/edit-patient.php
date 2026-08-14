@@ -43,17 +43,17 @@ if (isset($_GET['idpatient'])) {
             <input id="id-patient" type="text" style="display: none;" value="<?php echo $result['id_pasien'] ?>">
             <div class="mb-3 input-container">
                 <label for="name-patient">Name Patient</label>
-                <input id="name-input" type="text" name="name-patient" required placeholder="input name" value="<?php echo $result['nama'] ?>">
+                <input class="form-control" id="name-input" type="text" name="name-patient" required placeholder="input name" value="<?php echo $result['nama'] ?>">
             </div>
 
             <div class="mb-3 input-container">
                 <label for="name-address">Address</label>
-                <input id="address-input" type="text" name="name-address" required placeholder="input address" value="<?php echo $result['alamat'] ?>">
+                <input class="form-control" id="address-input" type="text" name="name-address" required placeholder="input address" value="<?php echo $result['alamat'] ?>">
             </div>
 
             <div class="mb-3 input-container">
                 <label for="name-patient">Date of Birth</label>
-                <input id="birth-date-patient" type="date" name="name-patient" style="width: 200px;" required value="<?php echo $result['tanggal_lahir'] ?>">
+                <input class="form-control" id="birth-date-patient" type="date" name="name-patient" style="width: 200px;" required value="<?php echo $result['tanggal_lahir'] ?>">
             </div>
 
             <button id="submit-button" class="btn btn-primary">Edit</button>

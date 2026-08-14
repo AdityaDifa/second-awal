@@ -30,17 +30,17 @@ if ($_SESSION['role'] != "admin") {
         <form class="form-container">
             <div class="mb-3 input-container">
                 <label for="name-user">User Name</label>
-                <input id="name-input" type="text" name="name-user" required placeholder="input user name">
+                <input class="form-control" id="name-input" type="text" name="name-user" required placeholder="input user name">
             </div>
 
             <div class="mb-3 input-container">
                 <label for="name-email">User Email</label>
-                <input id="email-input" type="text" name="email-user" required placeholder="input email name">
+                <input class="form-control" id="email-input" type="text" name="email-user" required placeholder="input email name">
             </div>
 
             <div class="mb-3 input-container">
                 <label for="password-user">Password</label>
-                <input id="password-input" type="text" name="password-user" required placeholder="input password">
+                <input class="form-control" id="password-input" type="text" name="password-user" required placeholder="input password">
             </div>
 
             <div class="mb-3 input-container">

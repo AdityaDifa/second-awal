@@ -30,7 +30,7 @@ if ($_SESSION['role'] != "admin") {
         <form class="form-container">
             <div class="mb-3 input-container">
                 <label for="name-user">Doctor Name</label>
-                <input id="name-input" type="text" name="name-user" required placeholder="input user name">
+                <input class="form-control" id="name-input" type="text" name="name-user" required placeholder="input user name">
             </div>
 
 
